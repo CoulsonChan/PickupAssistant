@@ -1,0 +1,212 @@
+取件助手｜短信正文进入 App 之后
+
+依据当前工作区构建 4。已核对，Parser.swift 和 Library.swift 与构建 2 源码包中的文件一致。以下样例用实际解析器和内存数据库串行验证，未读取个人短信，也未验证手机上的自动化触发。
+
+一、入口
+
+快捷指令把正文交给 ImportPickupIntent.perform()。连接测试和空输入提前返回，正常短信进入 Library.receive。自动导入用处理时刻当作到站时间。手动粘贴也用 receive，可以另选时间，不更新自动转发状态。
+
+二、解析规则
+
+先统一换行，按空行分段，跳过空白段。每段保留去除首尾空白后的原文，并生成用于匹配的文本，统一全半角和部分横线。
+每段必须包含至少一个快递相关词，且不得包含验证码、退订等排除词。否则整段计入无法识别。
+先找“取件码”“凭”等提示词之后的号码及连续码。整段未找到时才尝试查找紧跟“取件”“取货”等动词的号码。过滤类似 2026-12-17 的日期，字母转大写。
+每段最多取一个站名，先找“已到东门驿站”这类位置表达，再找带站点后缀的短语。按预设公司词表的顺序选第一个匹配项。该段所有码共用站名、公司和原文。站名为空时首页显示“未分类”，公司为空时显示“未知快递”。
+
+三、去重与显示
+
+用站名、取件码、到站日组成去重键。已归档和本批刚写入的记录也参与比较。相同键跳过，不覆盖或恢复原记录。新包裹以待取状态写入本机 SwiftData，保存失败回滚。首页仅展示待取包裹，按完全相同的站名分组。
+只要有新件或重复件，就更新最近成功识别时间。没有有效码时只记录未识别时间，不把失败原文写入包裹库。更新提醒在保存后执行，提醒更新失败不会撤销入库。
+返回统计时，新增和重复按件算，失败按段算。某段只识别出部分号码时，该段仍可计为成功。
+
+四、9 次连续调用 receive 的结果
+
+01  【中通快递】您的快递已到东门驿站，取件码 3-206、3-207。   新增 2 件
+02  原样再次导入   新增 0 件，重复 2 件
+03  同站改为 3-207、3-208   新增 1 件，重复 1 件
+04  取件码 812345   新增 1 件，未分类，未知快递
+05  【中通】快递已到东门驿站，取件码 3-209，回复TD退订   整段因“退订”被过滤
+06  【中通】已到东门驿站，取件码 3-210。已到西门驿站，取件码 5-211。   新增 2 件，均归入东门，第二件归错
+07  在上一条两句之间加空行   东门 3-210 重复，西门 5-211 新增。先前错归到东门的 5-211 不会自动删除
+08  只传“取件码”三个字   无法识别 1 段
+09  【中通】已到东门驿站，取件码 3-310，另请用 3-311 取件。   仅新增 3-310，3-311 漏识别，失败计数仍为 0
+
+五、当前工程关键代码摘录
+
+PickupAssistant/App/Services.swift 第 121–140 行
+
+struct ImportPickupIntent: AppIntent {
+    static var title: LocalizedStringResource = "导入取件短信"
+    static var description = IntentDescription("将“快捷指令输入”的信息正文传给取件助手，自动识别取件码并在本机去重。")
+    static var openAppWhenRun = false
+    @Parameter(title: "短信内容", inputConnectionBehavior: .connectToPreviousIntentResult)
+    var message: String
+    static var parameterSummary: some ParameterSummary { Summary("导入取件短信 \(\.$message)") }
+
+    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        if let result = PickupShortcut.handleCheck(message) { return .result(value: result) }
+        guard !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            return .result(value: "请在信息自动化中选择取件助手，或从 App 发起连接测试")
+        }
+        let library = try Library.live.get()
+        try library.prune()
+        let report = try library.receive(message, at: .now, forwarded: true)
+        do { try await Reminders.update(library) } catch { return .result(value: report.summary + "，提醒未能更新") }
+        return .result(value: report.summary)
+    }
+}
+
+PickupAssistant/App/Parser.swift 第 15–75 行
+
+enum MessageParser {
+    private static let carriers = [
+        ("中通", "中通快递"), ("圆通", "圆通速递"), ("顺丰", "顺丰速运"), ("京东", "京东快递"),
+        ("韵达", "韵达快递"), ("邮政", "中国邮政"), ("EMS", "中国邮政"), ("申通", "申通快递"),
+        ("极兔", "极兔速递"), ("德邦", "德邦快递"), ("菜鸟", "菜鸟"), ("丰巢", "丰巢"),
+    ]
+    private static let token =
+        #"(?<![a-z0-9-])(?:[a-z]?\d{1,5}(?:-\d{1,6}){1,3}|[a-z]{1,2}\d{3,8}|\d{4,8})(?![a-z0-9-])"#
+    private static let label = #"(?:取件码|提取码|取货码|自提码|开柜码|提货码|取件号|出库码|取件密码|凭借|凭码?|密码)\s*(?:为|是)?\s*[:【“「\[]?\s*"#
+    private static let ending = #"(?:驿站|快递柜|自提柜|快递站|代收点|自提点|服务站|智能柜|快递超市|快递点|丰巢柜|丰巢(?!快递柜|智能柜))"#
+    private static let place =
+        #"(?:已(?:送达|存入|放至|放入|到达|到|放在|存放在|抵达)|请到|请前往|请至|取件地点:?|取件地址:?|位于|存放于|送至|送达|放在|存入|到达|放至|寄存至|至|于|在)\s*【?([^,。!;:【】\n]{0,40}?"#
+        + ending + ")"
+    private static let simple = #"(?:^|[,。;:\s】])([\p{Han}a-z0-9()·-]{0,24}?"# + ending + ")"
+
+    private static func matches(_ pattern: String, in text: String, group: Int = 0) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return [] }
+        return regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).compactMap {
+            guard let r = Range($0.range(at: group), in: text) else { return nil }
+            return String(text[r])
+        }
+    }
+
+    static func parse(_ input: String) -> ParsedBatch {
+        var batch = ParsedBatch()
+        let normalized = input.replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\r", with: "\n")
+            .replacingOccurrences(of: #"\n[ \t　]*\n"#, with: "\n\n", options: .regularExpression)
+        for part in normalized.components(separatedBy: "\n\n") {
+            let original = part.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !original.isEmpty else { continue }
+            let text = original.folding(options: .widthInsensitive, locale: nil)
+                .replacingOccurrences(of: "[—–－]", with: "-", options: .regularExpression)
+            guard text.range(of: "快递|包裹|取件|取货|驿站|丰巢|菜鸟|自提|速递|取包|开柜", options: .regularExpression) != nil,
+                text.range(of: "验证码|优惠券|折扣|退订|营销|促销|满减|动态密码|登录码", options: .regularExpression) == nil
+            else {
+                batch.failures.append(original)
+                continue
+            }
+            let sequences = matches(label + "(" + token + #"(?:[、,\s和及与/]+"# + token + ")*)", in: text, group: 1)
+            var codes = sequences.flatMap { matches(token, in: $0) }
+            if codes.isEmpty {
+                codes = matches(token + #"(?=\s*(?:取件|取货|开柜|提货|领取))"#, in: text)
+            }
+            codes.removeAll { $0.range(of: #"^\d{4}-\d{1,2}-\d{1,2}$"#, options: .regularExpression) != nil }
+            guard !codes.isEmpty else {
+                batch.failures.append(original)
+                continue
+            }
+            let station =
+                (matches(place, in: text, group: 1).first ?? matches(simple, in: text, group: 1).first ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let carrier = carriers.first { text.localizedCaseInsensitiveContains($0.0) }?.1 ?? "未知快递"
+            for code in codes {
+                batch.parcels.append(
+                    Incoming(station: station, code: code.uppercased(), carrier: carrier, original: original))
+            }
+        }
+        return batch
+    }
+}
+
+PickupAssistant/App/Library.swift 第 66–83 行
+
+struct Report {
+    var added: [UUID] = []
+    var repeated: [UUID] = []
+    var failed: [String] = []
+    var ids: [UUID] { added.isEmpty ? repeated : added }
+    var summary: String { "已导入 \(added.count) 件，已存在 \(repeated.count) 件，无法识别 \(failed.count) 段" }
+}
+
+private struct ParcelKey: Hashable {
+    let place: String
+    let code: String
+    let day: Date
+    init(_ station: String, _ code: String, _ arrival: Date) {
+        place = station
+        self.code = code
+        day = Calendar.current.startOfDay(for: arrival)
+    }
+}
+
+PickupAssistant/App/Library.swift 第 122–165 行
+
+    func commit(_ edit: () -> Void) throws {
+        let previous = parcels
+        edit()
+        do {
+            try context.save()
+            revision += 1
+        } catch {
+            context.rollback()
+            parcels = previous
+            throw error
+        }
+    }
+
+    @discardableResult
+    func receive(_ input: String, at time: Date, forwarded: Bool = false) throws -> Report {
+        let parsed = MessageParser.parse(input)
+        var report = Report(failed: parsed.failures)
+        var seen: [ParcelKey: UUID] = [:]
+        for p in parcels { seen[ParcelKey(p.station, p.code, p.arrival)] = p.id }
+        try commit {
+            for item in parsed.parcels {
+                let key = ParcelKey(item.station, item.code, time)
+                if let existing = seen[key] {
+                    report.repeated.append(existing)
+                    continue
+                }
+                preferences.total += 1
+                let p = Parcel(item, at: time, sequence: preferences.total)
+                context.insert(p)
+                parcels.append(p)
+                seen[key] = p.id
+                report.added.append(p.id)
+            }
+            if forwarded {
+                if report.ids.isEmpty {
+                    preferences.lastUnrecognizedForward = .now
+                } else {
+                    preferences.lastUnrecognizedForward = nil
+                    preferences.lastForward = .now
+                }
+            }
+        }
+        return report
+    }
+
+PickupAssistant/App/Library.swift 第 45–64 行
+
+struct Station: Identifiable {
+    let name: String
+    let parcels: [Parcel]
+    var id: String { name }
+    var title: String { name.isEmpty ? "未分类" : name }
+    static func group(_ list: [Parcel]) -> [Station] {
+        let sorted = list.sorted { a, b in
+            a.arrival == b.arrival ? a.sequence > b.sequence : a.arrival > b.arrival
+        }
+        return Dictionary(grouping: sorted, by: \.station).map { Station(name: $0.key, parcels: $0.value) }
+            .sorted { a, b in
+                if a.name.isEmpty != b.name.isEmpty { return !a.name.isEmpty }
+                if a.parcels.count != b.parcels.count { return a.parcels.count > b.parcels.count }
+                if a.parcels[0].arrival != b.parcels[0].arrival {
+                    return a.parcels[0].arrival > b.parcels[0].arrival
+                }
+                return a.name < b.name
+            }
+    }
+}

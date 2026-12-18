@@ -1,0 +1,137 @@
+取件助手 1.0 Build 2｜快捷指令配置与 Swift 源码摘录
+
+一、iPhone 上的个人自动化
+
+下列是工程预期的配置。手机里保存的规则需在系统“快捷指令 → 自动化”中查看，工程不包含个人自动化文件。
+
+触发条件    收到新信息，信息包含“取件码”（示例）
+运行方式    立即运行
+执行操作    取件助手 → 导入取件短信
+短信内容    选择变量“快捷指令输入”，如可选信息属性，选“内容”
+输出        一段导入统计，返回给快捷指令
+
+“信息包含”用关键词筛选新消息。“短信内容”要传入每次收到的完整正文。若把它写死成“取件码”，App 每次都只能收到这三个字。
+
+二、App 内的“复制并打开快捷指令”
+
+这个按钮复制所选词并请求打开快捷指令。opened 仅表示跳转请求被接受。切换关键词不会同步修改手机中的个人自动化。
+
+PickupAssistant/App/Account.swift（第 217–224 行）
+
+    private func copyAndOpen() {
+        guard let url = URL(string: "shortcuts://") else { return }
+        UIPasteboard.general.setItems([["public.utf8-plain-text": keyword]], options: [.localOnly: true])
+        openURL(url) { accepted in
+            opened = accepted
+            if !accepted { nav.error = "已复制「\(keyword)」。请确认 iPhone 已安装「快捷指令」，再手动打开它。" }
+        }
+    }
+
+三、快捷指令调用的 Swift 操作
+
+message 接收正文。openAppWhenRun 设为 false，调用时不要求把 App 切到前台。perform 先清理到期归档，再导入、更新提醒并返回结果。提醒更新失败时，已完成的导入仍然保留。
+
+PickupAssistant/App/Services.swift（第 57–72 行）
+
+struct ImportPickupIntent: AppIntent {
+    static var title: LocalizedStringResource = "导入取件短信"
+    static var description = IntentDescription("将“快捷指令输入”的信息正文传给取件助手，自动识别取件码并在本机去重。")
+    static var openAppWhenRun = false
+    @Parameter(title: "短信内容", inputConnectionBehavior: .connectToPreviousIntentResult)
+    var message: String
+    static var parameterSummary: some ParameterSummary { Summary("导入取件短信 \(\.$message)") }
+
+    @MainActor func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let library = try Library.live.get()
+        try library.prune()
+        let report = try library.receive(message, at: .now, forwarded: true)
+        do { try await Reminders.update(library) } catch { return .result(value: report.summary + "，提醒未能更新") }
+        return .result(value: report.summary)
+    }
+}
+
+四、本机识别
+
+PickupAssistant/App/Parser.swift（第 38–74 行）
+
+    static func parse(_ input: String) -> ParsedBatch {
+        var batch = ParsedBatch()
+        let normalized = input.replacingOccurrences(of: "\r\n", with: "\n")
+            .replacingOccurrences(of: "\r", with: "\n")
+            .replacingOccurrences(of: #"\n[ \t　]*\n"#, with: "\n\n", options: .regularExpression)
+        for part in normalized.components(separatedBy: "\n\n") {
+            let original = part.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !original.isEmpty else { continue }
+            let text = original.folding(options: .widthInsensitive, locale: nil)
+                .replacingOccurrences(of: "[—–－]", with: "-", options: .regularExpression)
+            guard text.range(of: "快递|包裹|取件|取货|驿站|丰巢|菜鸟|自提|速递|取包|开柜", options: .regularExpression) != nil,
+                text.range(of: "验证码|优惠券|折扣|退订|营销|促销|满减|动态密码|登录码", options: .regularExpression) == nil
+            else {
+                batch.failures.append(original)
+                continue
+            }
+            let sequences = matches(label + "(" + token + #"(?:[、,\s和及与/]+"# + token + ")*)", in: text, group: 1)
+            var codes = sequences.flatMap { matches(token, in: $0) }
+            if codes.isEmpty {
+                codes = matches(token + #"(?=\s*(?:取件|取货|开柜|提货|领取))"#, in: text)
+            }
+            codes.removeAll { $0.range(of: #"^\d{4}-\d{1,2}-\d{1,2}$"#, options: .regularExpression) != nil }
+            guard !codes.isEmpty else {
+                batch.failures.append(original)
+                continue
+            }
+            let station =
+                (matches(place, in: text, group: 1).first ?? matches(simple, in: text, group: 1).first ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let carrier = carriers.first { text.localizedCaseInsensitiveContains($0.0) }?.1 ?? "未知快递"
+            for code in codes {
+                batch.parcels.append(
+                    Incoming(station: station, code: code.uppercased(), carrier: carrier, original: original))
+            }
+        }
+        return batch
+    }
+
+五、去重、入库及记录转发结果
+
+同一驿站、同一取件码、同一到站日期视为重复。已识别的重复项也会刷新最近识别时间。没有有效结果时记录未识别时间。未触发的自动化不会产生接收记录。
+
+PickupAssistant/App/Library.swift（第 135–165 行）
+
+    @discardableResult
+    func receive(_ input: String, at time: Date, forwarded: Bool = false) throws -> Report {
+        let parsed = MessageParser.parse(input)
+        var report = Report(failed: parsed.failures)
+        var seen: [ParcelKey: UUID] = [:]
+        for p in parcels { seen[ParcelKey(p.station, p.code, p.arrival)] = p.id }
+        try commit {
+            for item in parsed.parcels {
+                let key = ParcelKey(item.station, item.code, time)
+                if let existing = seen[key] {
+                    report.repeated.append(existing)
+                    continue
+                }
+                preferences.total += 1
+                let p = Parcel(item, at: time, sequence: preferences.total)
+                context.insert(p)
+                parcels.append(p)
+                seen[key] = p.id
+                report.added.append(p.id)
+            }
+            if forwarded {
+                if report.ids.isEmpty {
+                    preferences.lastUnrecognizedForward = .now
+                } else {
+                    preferences.lastUnrecognizedForward = nil
+                    preferences.lastForward = .now
+                }
+            }
+        }
+        return report
+    }
+
+六、核对示例
+
+假设此前没有这条记录。收到“【中通快递】您的快递已到东门驿站，取件码 3-206。”后，预期首页出现东门驿站的 3-206。同日再传一次，待取件数不增加。
+如果触发词仅为“取件码”，“【中通快递】您的快递已到东门驿站，请凭 3-207 取件。”不会匹配该触发词，手动粘贴仍可识别。
+以上是对照工程的预期行为，尚未核对手机上实际保存的规则或真实短信触发结果。

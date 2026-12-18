@@ -1,0 +1,49 @@
+# macOS and removable volumes
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+.AppleDouble/
+
+# Xcode and local signing
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult/
+*.xcarchive/
+*.dSYM/
+*.ipa
+*.mobileprovision
+*.provisionprofile
+*.p8
+*.p12
+*.cer
+*.key
+*.pem
+*.keystore
+*.local.xcconfig
+
+# Local data and credentials
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.store
+*.store-*
+*.log
+*.zip
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+test-results/
+playwright-report/
+.vscode/
+.idea/
+
+# Historical on-device screenshots, kept local
+/取件助手 iOS 原生预览/快捷指令实测/
+/取件助手 iOS 原生预览/iOS 27 自动化/

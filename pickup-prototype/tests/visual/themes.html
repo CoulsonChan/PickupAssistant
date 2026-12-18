@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>取件助手 · 浅色与深色设计核对</title>
+<style>
+body{margin:0;font:15px system-ui;background:#e9ebef;color:#162436}
+header{display:flex;gap:12px;align-items:center;padding:8px 10px;height:32px}
+section{display:flex;gap:10px;width:fit-content}
+figure{margin:0;width:393px;height:852px;position:relative;overflow:clip}
+iframe{position:absolute;left:-404px;top:-124px;width:1201px;height:1100px;border:0}
+img{position:absolute;width:1810px;height:869px;top:-9px;left:calc(1.12 * var(--x));transform:scaleX(1.12);transform-origin:0 0}
+.source{height:842px;transform:scaleY(1.01188);transform-origin:0 0}
+button{padding:5px 12px;border:0;border-radius:6px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#164bd4;color:white}
+</style>
+<header>设计稿与当前界面并排显示。切换参考图
+<button data-left="9" aria-pressed="true">首页</button>
+<button data-left="369">详情</button>
+<button data-left="730">批量确认</button>
+<button data-left="1091">导入</button>
+<button data-left="1452">导入结果</button>
+</header>
+<section style="--x:-9px">
+<figure class="source"><img src="day.png" alt="浅色参考"></figure>
+<figure><iframe title="浅色" src="/?theme=light"></iframe></figure>
+<figure class="source"><img src="night.png" alt="深色参考"></figure>
+<figure><iframe title="深色" src="/?theme=dark"></iframe></figure>
+</section>
+<script>
+for(const b of document.querySelectorAll('button')) b.onclick=()=>{
+  document.querySelector('section').style.setProperty('--x',-Number(b.dataset.left)+'px')
+  document.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
+}
+</script>
+</html>

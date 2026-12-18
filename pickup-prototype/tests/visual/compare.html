@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<title>取件助手 · 线框与实机对照</title>
+<style>
+body{margin:0;font:16px system-ui}
+section{display:flex;gap:18px;margin-top:16px}
+figure{margin:0;width:393px;height:852px;position:relative;overflow:clip;background:#eee}
+iframe{position:absolute;left:-404px;top:-124px;width:1201px;height:1100px;border:0}
+img{position:absolute;transform-origin:0 0;display:none}
+#home:checked~section .home,#station:checked~section .station,#form:checked~section .form,#batch:checked~section .batch,#result:checked~section .result{display:block}
+.home{transform:scale(.8008) translate(-11px,-11px)}
+.station{transform:scale(.7988) translate(-513px,-16px)}
+.form{transform:scale(.7988) translate(-1018px,-16px)}
+.batch{transform:scale(.824) translate(-523px,-23px)}
+.result{transform:scale(.824) translate(-1019px,-23px)}
+</style>
+<input name="ref" type="radio" id="home" checked><label for="home">首页参考</label>
+<input name="ref" type="radio" id="station"><label for="station">详情参考</label>
+<input name="ref" type="radio" id="batch"><label for="batch">确认参考</label>
+<input name="ref" type="radio" id="form"><label for="form">导入参考</label>
+<input name="ref" type="radio" id="result"><label for="result">反馈参考</label>
+<section>
+<figure><img class="home" src="cards.png"><img class="station" src="list.png"><img class="form" src="list.png"><img class="batch" src="feedback.png"><img class="result" src="feedback.png"></figure>
+<figure><iframe src="/" title="原型"></iframe></figure></section></html>

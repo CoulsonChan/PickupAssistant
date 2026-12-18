@@ -1,0 +1,245 @@
+/* The portal for sheets and the app share the device-screen as their parent. */
+.device-screen:has(.pickup) {
+  color-scheme: light;
+  --canvas: #fff;
+  --overview: #f3f8ff;
+  --wash: inset 0 170px 135px -115px #c1e2ff;
+  --surface: #fff;
+  --ink: #0d2144;
+  --muted: #4d617c;
+  --subtle: #576985;
+  --accent: #1256e6;
+  --on-accent: #fff;
+  --accent-ink: #123c96;
+  --count: inherit;
+  --link: #123c96;
+  --line: 1px solid #d7e3f7;
+  --outline: #bed5f7;
+  --card-edge: #ffffff;
+  --card-radius: 18px;
+  --card-shadow: 0 5px 13px #276bd51a, 0 2px 5px #276bd50c;
+  --code-ink: #123c96;
+  --code-bg: #e2efff;
+  --code-light: inset 0 -9px 16px -10px #bfdfff;
+  --soft: #eaf3ff;
+  --receipt: #deebff;
+  --button-radius: 15px;
+  --button-shadow: inset 0 14px 28px -15px #008fff, inset 0 -13px 22px -12px #0036d2, 0 5px 12px #1469eb23;
+  --negative: #b52d39;
+  --notice: #102950;
+  --notice-ink: #fff;
+  --notice-link: #b9dcff;
+  --sheet: #fff;
+  --dim: rgb(17 42 84 / 26%);
+  --handle: #c2ccdc;
+  --chrome: none;
+  --keyboard-tone: none;
+  --confirm: transparent;
+  --confirm-ink: var(--accent);
+  --confirm-margin: 0px;
+  --confirm-rule: var(--line);
+}
+.device-screen:has(.pickup[data-theme="dark"]) {
+  color-scheme: dark;
+  --canvas: #101315;
+  --overview: #101315;
+  --wash: none;
+  --surface: #1c2124;
+  --ink: #f7fbfa;
+  --muted: #c0cbc8;
+  --subtle: #bac4c4;
+  --accent: #60f5b4;
+  --on-accent: #101315;
+  --accent-ink: #72f8c1;
+  --count: var(--accent);
+  --link: var(--accent);
+  --line: 1px solid #353d40;
+  --outline: #52615f;
+  --card-edge: #3b4547;
+  --card-radius: 12px;
+  --card-shadow: none;
+  --code-ink: #72f8c1;
+  --code-bg: #123a2c;
+  --code-light: none;
+  --soft: #1c302b;
+  --receipt: #123629;
+  --button-radius: 10px;
+  --button-shadow: none;
+  --negative: #ff9398;
+  --notice: #2c3938;
+  --notice-ink: #f7fbfa;
+  --notice-link: var(--accent);
+  --sheet: #242b2d;
+  --dim: rgb(0 0 0 / 34%);
+  --handle: #98a5a5;
+  --chrome: invert(1);
+  --keyboard-tone: invert(1) grayscale(1) brightness(1.25);
+  --confirm: var(--accent);
+  --confirm-ink: var(--on-accent);
+  --confirm-margin: 10px;
+  --confirm-rule: 1px solid transparent;
+}
+.pickup,.bottom-sheet{
+  font: 17px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums
+}
+.pickup{position:absolute;inset:0;background:var(--canvas);container-type:inline-size}
+.pickup :is(h1,h2,h3,p),.choices p{margin:0}
+.pickup button,.choices button{border:none;padding:0;color:inherit;background:none;display:flex;align-items:center;justify-content:center;transition:opacity .14s}
+.pickup button:active,.choices button:active{opacity:.52}
+.pickup button:disabled,.choices button:disabled{opacity:.35}
+.pickup button:focus-visible,.choices button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.pickup .overview{background:var(--overview);box-shadow:var(--wash)}
+.pickup .surface{background:var(--canvas)}
+.pickup .base{padding:calc(var(--safe) + 10px) 0 calc(var(--mobile-safe-area-height) + 92px)}
+.pickup .pushed,.pickup.pushed .mobile-page{top:calc(var(--safe) + 55px)}
+.pickup .deep{padding-bottom:calc(var(--mobile-safe-area-height) + 20px)}
+.pickup .withFooter{padding-bottom:calc(var(--mobile-safe-area-height) + 90px)}
+.pickup main{animation:enter .18s ease-out}
+@keyframes enter{from{opacity:.35;transform:translateY(4px)}}
+.pickup .home{padding:0 14px}
+.pickup .home h1{font-size:39px;letter-spacing:-1px;line-height:1.25;font-weight:750;margin:0 6px}
+.pickup .home>p{margin:7px 6px 19px;color:var(--muted);font-size:23px}
+.pickup .station{width:100%;display:block;text-align:left;background:var(--surface);border:1px solid var(--card-edge);border-radius:var(--card-radius);box-shadow:var(--card-shadow);padding:15px 13px 21px;margin-bottom:18px}
+.cardTitle,.codes,.summary,.meta,.receiptHead,.tabs,.stats{display:flex;align-items:center}
+.cardTitle{gap:12px}
+.cardTitle strong{font-size:27px;letter-spacing:-.4px;overflow-wrap:anywhere}
+.cardTitle b{white-space:nowrap;font-size:21px;font-weight:550}
+.arrow{font-size:24px;color:var(--accent);flex:none}
+.cardTitle .arrow,.receiptHead .arrow{margin-left:auto}
+.latest{display:block;color:var(--muted);font-size:19px;margin:4px 0 17px}
+.codes{gap:8px;flex-wrap:wrap}
+.codes b{padding:6px 11px;font-size:27px;line-height:1.32;border-radius:9px;color:var(--code-ink);background:var(--code-bg);box-shadow:var(--code-light);font-weight:700;white-space:nowrap;letter-spacing:.1px}
+.pickup :is(.tabs,.dock,.bar,.toast){position:absolute;z-index:5;left:0;right:0;background:var(--canvas)}
+.pickup .tabs,.dock{bottom:0;padding-bottom:var(--inset)}
+.pickup .tabs{border-top:var(--line);background:var(--surface)}
+.pickup .tabs button{flex:1;flex-direction:column;color:var(--subtle);gap:3px;font-size:16px;line-height:21px;height:68px}
+.tabs button svg{font-size:30px}
+.pickup .tabs button[aria-current]{color:var(--accent);font-weight:650}
+.tabs button[aria-current] svg{stroke-width:2.4}
+.pickup .bar{height:calc(var(--safe) + 55px);padding:var(--safe) 12px 0;display:grid;grid-template-columns:78px 1fr 78px;align-items:center}
+.bar::after{content:"";position:absolute;inset:auto 16px 0;border-bottom:var(--line)}
+.pickup .bar button{color:var(--accent);justify-self:start;height:46px;min-width:44px;justify-content:start;font-size:32px}
+.bar strong{font-size:24px;text-align:center;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.pickup .bar .nav{justify-self:end;font-size:17px;gap:4px;padding-right:4px}
+.nav svg{font-size:22px}
+.list,.detail,.other,.importPage{padding:0 19px;min-width:0}
+.summary{justify-content:space-between;border-bottom:var(--line);min-height:88px;gap:8px}
+.summary h2{font-size:31px;letter-spacing:-.6px}
+.summary>span,.tip,.line span,.meta span,.note,.parcelRow span,.success p,.receiptLine span{color:var(--muted)}
+.summary>span{font-size:18px}
+.swipe{border-bottom:var(--line)}
+.pickup .parcelRow{width:calc(100cqw - 38px);min-height:83px;justify-content:space-between;gap:10px;text-align:left;padding:10px 0}
+.parcelRow strong{font-size:38px;letter-spacing:-.5px;line-height:1.2;overflow-wrap:anywhere}
+.parcelRow span{font-size:19px;text-align:right;margin-left:auto;overflow-wrap:anywhere;min-width:115px}
+.parcelRow small{font-size:18px;display:block;margin-top:2px}
+.parcelRow em{font-style:normal;font-size:15px;white-space:nowrap}
+.pickup .slideAction{background:var(--accent);color:var(--on-accent);width:80px;font-weight:600}
+.pickup .danger{background:var(--negative);color:var(--canvas)}
+.pickup .dock{padding:10px 18px calc(var(--inset) + 10px)}
+.pickup .primary{min-height:59px;width:100%;color:var(--on-accent);background:var(--accent);font-size:24px;font-weight:650;border-radius:var(--button-radius);box-shadow:var(--button-shadow)}
+.pickup .heading{font-weight:750;font-size:34px;line-height:1.3;border-bottom:var(--line);padding:0 2px 15px}
+.pickup .line,.meta{justify-content:space-between;text-align:left;width:100%;gap:8px;border-bottom:var(--line);min-height:67px;font-size:19px}
+.line b,.meta{font-weight:600}
+.line span,.meta span{margin-left:auto;text-align:right;font-size:17px;font-weight:400;max-width:68%;overflow-wrap:anywhere}
+.line .arrow{font-size:22px}
+.importPage .line{min-height:78px}
+.importPage .line b,.importPage h2{font-size:23px}
+.pickup .importPage h2{margin:20px 0 12px}
+.importPage .line span{font-size:20px}
+.pickup textarea{display:block;width:100%;padding:13px 12px;border:1.5px solid var(--outline);border-radius:12px;resize:none;font:inherit;font-size:19px;line-height:1.5;min-height:165px;background:var(--surface);color:var(--ink)}
+.pickup textarea:focus{outline:0;border-style:solid;border-color:var(--accent)}
+.pickup .tip{font-size:18px;padding:9px 0 18px;border-bottom:var(--line)}
+.pickup .problem{padding:12px 0;font-size:15px}
+.importPage .primary{margin-top:20px}
+.pickup .result .heading{font-size:27px;text-align:center;border-bottom:none}
+.success{text-align:center;margin:6px 0 31px}
+.success svg{font-size:101px;display:block;margin:auto;color:var(--accent);filter:drop-shadow(0 0 15px #25eb8e79);transform:translateY(-5px) scale(1.2)}
+.success .check{width:78px;height:78px;padding:12px;border-radius:50%;background:var(--overview);stroke-width:3.5;box-shadow:0 7px 16px #2792ff4d,0 0 0 11px #d1e9ff,0 0 0 23px #e9f5ff;filter:none;transform:none;position:relative;top:5px;margin-bottom:27px}
+.pickup .success h2{font-size:40px;margin:4px 0 5px}
+.success p{font-size:19px}
+.pickup .receipt{display:block;width:100%;text-align:left;border:1px solid var(--outline);background:var(--surface);border-radius:13px;box-shadow:var(--card-shadow);overflow:hidden;margin-bottom:12px}
+.receiptHead{background:var(--receipt);font-size:25px;font-weight:650;padding:11px 14px;border-left:6px solid var(--accent)}
+.receiptLine{display:grid;padding:13px 18px 17px;gap:2px}
+.receiptLine+.receiptLine{border-top:var(--line)}
+.receiptLine b{font-size:54px;line-height:1.13;overflow-wrap:anywhere}
+.pickup .result .primary{margin-top:32px}
+.pickup .textBtn{width:100%;font-weight:600;font-size:21px;min-height:58px;margin-top:8px}
+.pickup .empty,.bigCode{text-align:center;padding:74px 0 24px}
+.empty svg{font-size:62px}
+.pickup .empty p,.pickup .note{font-size:16px;margin:12px 0 24px;color:var(--muted)}
+.bigCode{padding:48px 0 38px;border-bottom:var(--line)}
+.bigCode strong{display:block;font-size:56px;overflow-wrap:anywhere;user-select:text;margin:6px 0 16px}
+.bigCode button,.keywords button,.edit button{display:inline-flex;gap:6px;min-height:44px;padding:0 15px;border-radius:8px;background:var(--soft);font-weight:550}
+.pickup .raw{padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;background:var(--soft);border-radius:8px;line-height:1.6;margin-top:12px}
+.stats{padding:26px 0;border-bottom:var(--line)}
+.stats span{flex:1;text-align:center;color:var(--muted)}
+.stats b{font-size:26px;color:var(--ink);display:block}
+.stats span+span{border-left:var(--line)}
+.pickup .other h2,.pickup .prose h3{margin:22px 0 8px;font-size:21px}
+.pickup .prose p{margin-bottom:14px;line-height:1.7}
+.keywords,.edit{display:flex;flex-wrap:wrap;gap:8px}
+.pickup .toast{width:fit-content;max-width:93%;margin:auto;bottom:calc(var(--inset) + 15px);background:var(--notice);color:var(--notice-ink);border-radius:12px;padding:13px 18px;display:flex;align-items:center;gap:20px;font-size:16px;z-index:10}
+.pickup .toast.lift{bottom:calc(var(--inset) + 94px)}
+.pickup .toast button{color:var(--notice-link);font-weight:bold;text-decoration:underline;text-underline-offset:4px;flex:none;padding:5px 0}
+.device-screen .bottom-sheet{background:var(--sheet);border-radius:24px 24px 0 0;box-shadow:none;min-height:0}
+.device-screen .sheet-overlay{background:var(--dim)}
+.device-screen .sheet-header{text-align:center;padding:0 16px 20px;gap:5px}
+.device-screen .sheet-title{font-size:24px;font-weight:650;overflow-wrap:anywhere}
+.device-screen .sheet-description{font-size:20px;color:var(--muted);overflow-wrap:anywhere}
+.device-screen .sheet-content{padding:0 0 34px}
+.choices>button{min-height:70px;border-top:var(--line);width:100%;font-size:25px;font-weight:600}
+.choices>button:last-child{font-weight:500}
+.edit{padding:0 18px 16px}
+.edit input{width:100%;padding:12px;border:var(--line);background:var(--canvas);color:var(--ink);border-radius:7px;user-select:text}
+.edit p{font-size:15px}
+@media(prefers-reduced-motion:reduce){.pickup main{animation:none}}
+/* Only app scroll views should move when a control receives focus. */
+.device-screen:has(.pickup){overflow:clip}
+.pickup .archiveInfo{display:flex;align-items:center;justify-content:space-between;width:calc(100cqw - 38px);min-height:89px;gap:12px}
+.archiveInfo strong{font-size:25px;overflow-wrap:anywhere}
+.archiveInfo span{margin-left:auto;text-align:right;font-size:16px;color:var(--muted);overflow-wrap:anywhere}
+.archiveInfo small{display:block;font-size:14px}
+.archiveInfo button{font-size:16px;min-height:44px;min-width:44px;font-weight:600}
+
+.pickup .longCode{font-size:clamp(16px,calc(290px / var(--length)),27px);white-space:normal;overflow-wrap:anywhere}
+.pickup .parcelRow .longCode{font-size:clamp(16px,calc(284px / var(--length)),35px)}
+.pickup .receiptLine .longCode,.pickup .bigCode .longCode{font-size:clamp(19px,calc(490px / var(--length)),54px)}
+.pickup .receiptHead,.pickup .primary{overflow-wrap:anywhere}
+.pickup .receiptLine span{font-size:19px}
+.pickup .success h2:lang(zh-CN){overflow-wrap:anywhere}
+.pickup .bar strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow-wrap:anywhere;line-height:1.12}
+.pickup .bar .longName{font-size:17px}
+.pickup .typingDock{position:absolute;left:0;right:0;bottom:var(--inset);padding:7px 19px;background:var(--canvas);border-top:var(--line);z-index:6}
+.typingDock .primary{font-size:20px;min-height:48px}
+
+/* Shared presentation of the existing controls, including portaled sheets. */
+.pickup .count { color:var(--count); font-weight:inherit }
+.pickup[data-theme="dark"] .count {font-weight:700}
+.pickup :is(.line svg,.empty svg,.archiveInfo button), .choices .edit button {color:var(--accent)}
+.pickup .textBtn, .pickup :is(.keywords button,.bigCode button,.bigCode strong){color:var(--link)}
+.pickup :is(.problem,.destructive),.choices :is([role="alert"],.edit p),
+.choices:is([data-action="clear"],[data-action="delete"])>button:first-of-type {color:var(--negative)}
+.pickup textarea,.choices input {caret-color:var(--accent)}
+.pickup textarea::placeholder,.choices input::placeholder {color:var(--subtle)}
+.choices input:focus {border-color:var(--accent)}
+.pickup .tabs button[aria-current] svg {stroke-width:2.5}
+.device-screen:has(.pickup) .sheet-handle {background:var(--handle)}
+.choices>button:first-of-type {color:var(--accent)}
+.choices[data-action="batch"]>button:first-of-type {
+  width:calc(100% - 2 * var(--confirm-margin));
+  margin-inline:var(--confirm-margin);
+  border-radius:var(--confirm-margin);
+  background:var(--confirm);
+  color:var(--confirm-ink);
+}
+.choices[data-action="batch"]>button {border-top:var(--confirm-rule)}
+.device-screen:has(.pickup) :is(.status-bar,.home-indicator-svg,.android-navigation-bar) {
+  filter:var(--chrome);
+}
+.device-screen:has(.pickup) .mobile-scrollbar-thumb {background:var(--muted)}
+
+.device-screen:has(.pickup) .keyboard-dock {filter:var(--keyboard-tone)}
+/* Mask the partial line behind the keyboard action without shifting the form. */
+.pickup .typingDock {box-shadow:0 -15px 0 var(--canvas)}

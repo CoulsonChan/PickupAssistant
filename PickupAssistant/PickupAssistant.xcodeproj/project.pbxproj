@@ -1,0 +1,510 @@
+// !$*UTF8*$!
+{
+archiveVersion = 1;
+classes = {
+};
+objectVersion = 56;
+objects = {
+000000000000000000000081 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Account.swift";
+sourceTree = "<group>";
+};
+00000000000000000000009F = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000081";
+};
+000000000000000000000082 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "CollectionViews.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A0 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000082";
+};
+000000000000000000000083 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "InputView.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A1 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000083";
+};
+000000000000000000000084 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Library.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A2 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000084";
+};
+000000000000000000000085 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "ParcelView.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A3 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000085";
+};
+000000000000000000000086 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Parser.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A4 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000086";
+};
+000000000000000000000087 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "PickupApp.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A5 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000087";
+};
+000000000000000000000088 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Services.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A6 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000088";
+};
+000000000000000000000089 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Theme.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000A7 = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000089";
+};
+0000000000000000000003E9 = {
+isa = "PBXFileReference";
+lastKnownFileType = "folder.assetcatalog";
+path = "Assets.xcassets";
+sourceTree = "<group>";
+};
+0000000000000000000003EA = {
+isa = "PBXBuildFile";
+fileRef = "0000000000000000000003E9";
+};
+0000000000000000000003EB = {
+isa = "PBXFileReference";
+lastKnownFileType = "file";
+path = "取件助手自动导入.shortcut";
+sourceTree = "<group>";
+};
+0000000000000000000003EC = {
+isa = "PBXBuildFile";
+fileRef = "0000000000000000000003EB";
+};
+0000000000000000000003ED = {
+isa = "PBXFileReference";
+lastKnownFileType = "folder";
+path = "Shortcut27";
+sourceTree = "<group>";
+};
+0000000000000000000003EE = {
+isa = "PBXBuildFile";
+fileRef = "0000000000000000000003ED";
+};
+000000000000000000000065 = {
+isa = "PBXGroup";
+children = ("000000000000000000000081","000000000000000000000082","000000000000000000000083","000000000000000000000084","000000000000000000000085","000000000000000000000086","000000000000000000000087","000000000000000000000088","000000000000000000000089","0000000000000000000003E9","0000000000000000000003EB","0000000000000000000003ED");
+path = "App";
+sourceTree = "<group>";
+};
+000000000000000000000066 = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.application";
+includeInIndex = 0;
+path = "PickupAssistant.app";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+000000000000000000000067 = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("00000000000000000000009F","0000000000000000000000A0","0000000000000000000000A1","0000000000000000000000A2","0000000000000000000000A3","0000000000000000000000A4","0000000000000000000000A5","0000000000000000000000A6","0000000000000000000000A7");
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000068 = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000069 = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("0000000000000000000003EA","0000000000000000000003EC","0000000000000000000003EE");
+runOnlyForDeploymentPostprocessing = 0;
+};
+00000000000000000000006B = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+INFOPLIST_KEY_CFBundleDisplayName = "取件助手";
+INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+INFOPLIST_KEY_CFBundleDevelopmentRegion = "zh_CN";
+INFOPLIST_KEY_CFBundleLocalizations = ("zh-Hans");
+ENABLE_PREVIEWS = "YES";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+ENABLE_TESTABILITY = "YES";
+ONLY_ACTIVE_ARCH = "YES";
+};
+};
+00000000000000000000006C = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+INFOPLIST_KEY_CFBundleDisplayName = "取件助手";
+INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+INFOPLIST_KEY_CFBundleDevelopmentRegion = "zh_CN";
+INFOPLIST_KEY_CFBundleLocalizations = ("zh-Hans");
+ENABLE_PREVIEWS = "YES";
+SWIFT_COMPILATION_MODE = "wholemodule";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+00000000000000000000006A = {
+isa = "XCConfigurationList";
+buildConfigurations = ("00000000000000000000006B","00000000000000000000006C");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+000000000000000000000064 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "00000000000000000000006A";
+buildPhases = ("000000000000000000000067","000000000000000000000068","000000000000000000000069");
+buildRules = ();
+dependencies = ();
+name = "PickupAssistant";
+productName = "PickupAssistant";
+productReference = "000000000000000000000066";
+productType = "com.apple.product-type.application";
+};
+0000000000000000000000DD = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "PickupTests.swift";
+sourceTree = "<group>";
+};
+0000000000000000000000FB = {
+isa = "PBXBuildFile";
+fileRef = "0000000000000000000000DD";
+};
+0000000000000000000000C9 = {
+isa = "PBXGroup";
+children = ("0000000000000000000000DD");
+path = "Tests";
+sourceTree = "<group>";
+};
+0000000000000000000000CA = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.cfbundle";
+includeInIndex = 0;
+path = "PickupAssistantTests.xctest";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+0000000000000000000000CB = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("0000000000000000000000FB");
+runOnlyForDeploymentPostprocessing = 0;
+};
+0000000000000000000000CC = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+0000000000000000000000CD = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+0000000000000000000000D2 = {
+isa = "PBXContainerItemProxy";
+containerPortal = "000000000000000000000001";
+proxyType = 1;
+remoteGlobalIDString = "000000000000000000000064";
+remoteInfo = "PickupAssistant";
+};
+0000000000000000000000D3 = {
+isa = "PBXTargetDependency";
+target = "000000000000000000000064";
+targetProxy = "0000000000000000000000D2";
+};
+0000000000000000000000CF = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant.tests";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PickupAssistant.app/PickupAssistant";
+BUNDLE_LOADER = "$(TEST_HOST)";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+ENABLE_TESTABILITY = "YES";
+ONLY_ACTIVE_ARCH = "YES";
+};
+};
+0000000000000000000000D0 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant.tests";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PickupAssistant.app/PickupAssistant";
+BUNDLE_LOADER = "$(TEST_HOST)";
+SWIFT_COMPILATION_MODE = "wholemodule";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+0000000000000000000000CE = {
+isa = "XCConfigurationList";
+buildConfigurations = ("0000000000000000000000CF","0000000000000000000000D0");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+0000000000000000000000C8 = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "0000000000000000000000CE";
+buildPhases = ("0000000000000000000000CB","0000000000000000000000CC","0000000000000000000000CD");
+buildRules = ();
+dependencies = ("0000000000000000000000D3");
+name = "PickupAssistantTests";
+productName = "PickupAssistantTests";
+productReference = "0000000000000000000000CA";
+productType = "com.apple.product-type.bundle.unit-test";
+};
+000000000000000000000141 = {
+isa = "PBXFileReference";
+lastKnownFileType = "sourcecode.swift";
+path = "Flows.swift";
+sourceTree = "<group>";
+};
+00000000000000000000015F = {
+isa = "PBXBuildFile";
+fileRef = "000000000000000000000141";
+};
+00000000000000000000012D = {
+isa = "PBXGroup";
+children = ("000000000000000000000141");
+path = "UITests";
+sourceTree = "<group>";
+};
+00000000000000000000012E = {
+isa = "PBXFileReference";
+explicitFileType = "wrapper.cfbundle";
+includeInIndex = 0;
+path = "PickupAssistantUITests.xctest";
+sourceTree = "BUILT_PRODUCTS_DIR";
+};
+00000000000000000000012F = {
+isa = "PBXSourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ("00000000000000000000015F");
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000130 = {
+isa = "PBXFrameworksBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000131 = {
+isa = "PBXResourcesBuildPhase";
+buildActionMask = 2147483647;
+files = ();
+runOnlyForDeploymentPostprocessing = 0;
+};
+000000000000000000000136 = {
+isa = "PBXContainerItemProxy";
+containerPortal = "000000000000000000000001";
+proxyType = 1;
+remoteGlobalIDString = "000000000000000000000064";
+remoteInfo = "PickupAssistant";
+};
+000000000000000000000137 = {
+isa = "PBXTargetDependency";
+target = "000000000000000000000064";
+targetProxy = "000000000000000000000136";
+};
+000000000000000000000133 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant.uitests";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+TEST_TARGET_NAME = "PickupAssistant";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+ENABLE_TESTABILITY = "YES";
+ONLY_ACTIVE_ARCH = "YES";
+};
+};
+000000000000000000000134 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+PRODUCT_NAME = "$(TARGET_NAME)";
+PRODUCT_BUNDLE_IDENTIFIER = "com.zhezhe.pickupassistant.uitests";
+GENERATE_INFOPLIST_FILE = "YES";
+CODE_SIGN_STYLE = "Automatic";
+DEVELOPMENT_TEAM = "DCN425JL39";
+CURRENT_PROJECT_VERSION = "6";
+MARKETING_VERSION = "1.0";
+LD_RUNPATH_SEARCH_PATHS = ("$(inherited)","@executable_path/Frameworks","@loader_path/Frameworks");
+TEST_TARGET_NAME = "PickupAssistant";
+SWIFT_COMPILATION_MODE = "wholemodule";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+000000000000000000000132 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("000000000000000000000133","000000000000000000000134");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+00000000000000000000012C = {
+isa = "PBXNativeTarget";
+buildConfigurationList = "000000000000000000000132";
+buildPhases = ("00000000000000000000012F","000000000000000000000130","000000000000000000000131");
+buildRules = ();
+dependencies = ("000000000000000000000137");
+name = "PickupAssistantUITests";
+productName = "PickupAssistantUITests";
+productReference = "00000000000000000000012E";
+productType = "com.apple.product-type.bundle.ui-testing";
+};
+000000000000000000000003 = {
+isa = "PBXGroup";
+children = ("000000000000000000000066","0000000000000000000000CA","00000000000000000000012E");
+name = "Products";
+sourceTree = "<group>";
+};
+000000000000000000000002 = {
+isa = "PBXGroup";
+children = ("000000000000000000000065","0000000000000000000000C9","00000000000000000000012D","000000000000000000000003");
+sourceTree = "<group>";
+};
+000000000000000000000005 = {
+isa = "XCBuildConfiguration";
+name = "Debug";
+buildSettings = {
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+SDKROOT = "iphoneos";
+SWIFT_VERSION = "5.0";
+CLANG_ENABLE_MODULES = "YES";
+TARGETED_DEVICE_FAMILY = "1";
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = "NO";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+ENABLE_TESTABILITY = "YES";
+ONLY_ACTIVE_ARCH = "YES";
+};
+};
+000000000000000000000006 = {
+isa = "XCBuildConfiguration";
+name = "Release";
+buildSettings = {
+IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+SDKROOT = "iphoneos";
+SWIFT_VERSION = "5.0";
+CLANG_ENABLE_MODULES = "YES";
+TARGETED_DEVICE_FAMILY = "1";
+SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+SUPPORTS_MACCATALYST = "NO";
+ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+SWIFT_COMPILATION_MODE = "wholemodule";
+SWIFT_OPTIMIZATION_LEVEL = "-O";
+};
+};
+000000000000000000000004 = {
+isa = "XCConfigurationList";
+buildConfigurations = ("000000000000000000000005","000000000000000000000006");
+defaultConfigurationIsVisible = 0;
+defaultConfigurationName = "Release";
+};
+000000000000000000000001 = {
+isa = "PBXProject";
+attributes = {
+BuildIndependentTargetsInParallel = "YES";
+LastUpgradeCheck = "1600";
+};
+buildConfigurationList = "000000000000000000000004";
+compatibilityVersion = "Xcode 14.0";
+developmentRegion = "zh-Hans";
+hasScannedForEncodings = 0;
+knownRegions = ("zh-Hans","Base");
+mainGroup = "000000000000000000000002";
+productRefGroup = "000000000000000000000003";
+projectDirPath = "";
+projectRoot = "";
+targets = ("000000000000000000000064","0000000000000000000000C8","00000000000000000000012C");
+};
+};
+rootObject = "000000000000000000000001";
+}
